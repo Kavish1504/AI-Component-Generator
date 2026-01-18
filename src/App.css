@@ -1,0 +1,272 @@
+*{
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  background-color: var(--primary-bg);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html{
+  overflow-x: hidden;
+}
+
+:root{
+  /* Dark theme (default) */
+  --primary-bg: #09090B;
+  --secondary-bg: #141319;
+  --tertiary-bg: #17171C;
+  --text-color: #ffffff;
+  --text-secondary: #9ca3af;
+  --border-color: #1f2937;
+  --input-bg: #09090B;
+  --hover-bg: #1f1f1f;
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --primary-bg: #ffffff;
+  --secondary-bg: #f9fafb;
+  --tertiary-bg: #f3f4f6;
+  --text-color: #1f2937;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+  --input-bg: #ffffff;
+  --hover-bg: #f3f4f6;
+}
+
+.icon{
+  padding: 15px;
+  cursor: pointer;
+  border-radius: 10px;
+  font-size: 20px;
+  border: 2px solid var(--border-color);
+  background-color: var(--secondary-bg);
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+.icon:hover {
+  background-color: var(--hover-bg);
+  transform: scale(1.05);
+}
+
+.icon:active {
+  transform: scale(0.95);
+}
+
+/* Left and Right panels - Force theme colors */
+.left, 
+.right {
+  background-color: var(--secondary-bg) !important;
+  color: var(--text-color) !important;
+  transition: all 0.3s ease;
+}
+
+[data-theme="light"] .left,
+[data-theme="light"] .right {
+  border: 1px solid var(--border-color);
+}
+
+/* All text elements */
+p, h1, h2, h3, h4, h5, h6, span, div, label {
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+/* Gray text */
+.text-gray-400, 
+.text-\[gray\] {
+  color: var(--text-secondary) !important;
+}
+
+/* Inputs and textareas */
+textarea, 
+input[type="text"],
+input[type="password"] {
+  background-color: var(--input-bg) !important;
+  color: var(--text-color) !important;
+  border: 1px solid var(--border-color) !important;
+  transition: all 0.3s ease;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Buttons */
+button {
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+button:not(.bg-gradient-to-r):hover {
+  background-color: var(--hover-bg);
+}
+
+/* Background utility classes */
+.bg-\[\#09090B\],
+.bg-\[\#141319\] {
+  background-color: var(--secondary-bg) !important;
+  color: var(--text-color) !important;
+}
+
+.bg-\[\#17171C\] {
+  background-color: var(--tertiary-bg) !important;
+  color: var(--text-color) !important;
+}
+
+/* Top bars */
+.top, 
+.top-2 {
+  background-color: var(--tertiary-bg) !important;
+  color: var(--text-color) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Tab buttons */
+.btn {
+  color: var(--text-color) !important;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--hover-bg) !important;
+}
+
+.btn.bg-\[\#333\] {
+  background-color: var(--hover-bg) !important;
+}
+
+/* Border colors */
+.border-gray-800,
+.border-zinc-800 {
+  border-color: var(--border-color) !important;
+}
+
+.border-b-\[1px\] {
+  border-bottom-color: var(--border-color) !important;
+}
+
+/* Skeleton loader */
+.skeleton {
+  background-color: var(--secondary-bg) !important;
+}
+
+/* Circle in skeleton */
+.skeleton .circle {
+  background: linear-gradient(to right, #a855f7, #9333ea) !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--secondary-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5e5ce6;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7c7ae6;
+}
+
+/* Animation for generated components */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editor {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Loading animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Modals */
+.fixed.inset-0 > div {
+  background-color: var(--secondary-bg) !important;
+  color: var(--text-color) !important;
+}
+
+/* Light mode specific overrides */
+[data-theme="light"] .editor {
+  background-color: #ffffff;
+}
+
+[data-theme="light"] .monaco-editor {
+  background-color: #ffffff !important;
+}
+
+[data-theme="light"] .monaco-editor .margin {
+  background-color: #f9fafb !important;
+}
+
+/* Select component (react-select) */
+.css-1s2u09g-control,
+.css-1pahdxg-control {
+  background-color: var(--input-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-color) !important;
+}
+
+/* Ensure gradient text stays visible */
+.bg-clip-text {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Fix for gradient buttons - should always be visible */
+.bg-gradient-to-r {
+  color: white !important;
+}
+
+/* Preview iframe container */
+.preview {
+  background-color: white !important;
+  color: black !important;
+}
+
+/* Smooth transitions for all theme changes */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Exception for gradient buttons and animations */
+.bg-gradient-to-r,
+.animate-pulse,
+[class*="animate-"] {
+  transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
